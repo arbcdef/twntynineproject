@@ -1,0 +1,38 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Inter:wght@400;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Montserrat", sans-serif;
+
+  /* Custom colors from the design spec */
+  --color-brand-surface: #f9f9f9;
+  --color-brand-on-surface: #1a1c1c;
+  --color-brand-on-surface-variant: #4c4546;
+  --color-brand-primary: #000000;
+  --color-brand-secondary: #5d5f5f;
+  --color-brand-outline: #cfc4c5;
+
+  /* Spacing and Utilities */
+  --spacing-gutter: 32px;
+  --spacing-section: 120px;
+  --spacing-margin-desktop: 80px;
+  --spacing-margin-mobile: 24px;
+}
+
+@layer base {
+  body {
+    @apply bg-brand-surface text-brand-on-surface font-sans antialiased selection:bg-brand-primary selection:text-white;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight uppercase;
+  }
+}
+
+@layer utilities {
+  .text-vertical {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+}
