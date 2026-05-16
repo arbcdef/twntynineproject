@@ -40,59 +40,53 @@ export default function Home({ onPageChange }: HomeProps) {
       className="w-full"
     >
       {/* Hero Section */}
-      <section className="relative h-screen w-full overflow-hidden bg-brand-primary">
-        <div className="absolute inset-0 z-0">
+      <section className="relative h-screen w-full overflow-hidden bg-black">
+        <div className="absolute inset-0">
           <img 
-            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZWyZtVh-VVIfpeDPjLullMivd4WqwLyF00gDKHZN6e6dVMgAHtMc4Uwuw0JSqvp7ps8EfwoYhgCIopT0uARiephpml5odSElY58yobCxGhCEy6S5y3tHq7DH1tCP6W4nwtRpbKwwh7vl5y6DaEVHd8-Ea33o_nDikG5BZ7DPF52R6-w0Ic0w3gNojtBSuB6g77wn25FsAzVBHEZpw7w60sU8LMPuqZPbh0rj_h0niWR97uzU5ihCEP9LJMK7mPvnWt9_mepGklfo"
+            src="/hero-image.jpg"
             alt="Hero Background"
-            className="w-full h-full object-cover opacity-60"
+            className="w-full h-full object-cover brightness-[0.6]"
           />
+          <div className="absolute inset-0 bg-black/20" />
         </div>
-        <div className="absolute inset-0 bg-black/20 z-10" />
         
-        <div className="relative z-20 h-full flex flex-col justify-center px-6 md:px-margin-desktop max-w-[1440px] mx-auto">
-          <motion.p 
-            initial={{ y: 20, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.2 }}
-            className="font-sans text-xs text-white/70 font-semibold uppercase tracking-[0.2em] mb-4"
-          >
-            MULTIMEDIA PRODUCTION HOUSE
-          </motion.p>
-          <motion.h1 
-            initial={{ y: 30, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.4 }}
-            className="font-display text-4xl md:text-[72px] leading-tight md:leading-[80px] text-white max-w-4xl mb-8"
-          >
-            CAPTURING MOMENTS WITHIN THE FRAME.
-          </motion.h1>
-          
-          <motion.div 
-            initial={{ y: 20, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.6 }}
-            className="flex flex-col md:flex-row items-start md:items-center gap-6"
-          >
-            <button className="bg-white text-brand-primary px-8 py-4 font-sans text-xs font-bold uppercase tracking-widest hover:bg-brand-surface transition-colors">
-              VIEW SHOWREEL
-            </button>
-            <button 
-              onClick={() => onPageChange('portfolio')}
-              className="border border-white text-white px-8 py-4 font-sans text-xs font-bold uppercase tracking-widest hover:bg-white/10 transition-colors"
+        <div className="relative h-full max-w-[1440px] mx-auto flex flex-col md:flex-row justify-between pb-20 pt-32 px-6 md:px-margin-desktop">
+          {/* Left Column */}
+          <div className="flex flex-col justify-start gap-12 mt-12 md:mt-24">
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.2 }}
+              className="mix-blend-difference"
             >
-              OUR PROJECTS
-            </button>
-          </motion.div>
-        </div>
-        
-        <div className="absolute bottom-12 left-1/2 -translate-x-1/2 z-20">
-          <motion.div
-            animate={{ y: [0, 10, 0] }}
-            transition={{ duration: 2, repeat: Infinity }}
-          >
-            <ChevronDown className="text-white w-8 h-8" />
-          </motion.div>
+              <p className="font-sans text-sm md:text-base text-white mb-1 font-light tracking-wide">Experience</p>
+              <h2 className="font-display text-5xl md:text-[64px] text-white font-normal tracking-tight">6 YR.</h2>
+            </motion.div>
+            
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.4 }}
+              className="mix-blend-difference"
+            >
+              <p className="font-sans text-sm md:text-base text-white mb-1 font-light tracking-wide">Location</p>
+              <h2 className="font-display text-5xl md:text-[64px] text-white font-normal uppercase tracking-tight leading-tight">Ban<br/>dung</h2>
+            </motion.div>
+          </div>
+
+          {/* Right Column / Bottom Right */}
+          <div className="flex flex-col justify-end items-end text-right md:pb-12">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.6 }}
+              className="font-display text-[40px] sm:text-[56px] md:text-[88px] leading-[1.05] text-white font-normal uppercase tracking-tighter mix-blend-difference"
+            >
+              <div className="mb-2">Visual</div>
+              <div className="mb-2">Storyteller</div>
+              <div></div>
+            </motion.div>
+          </div>
         </div>
       </section>
 

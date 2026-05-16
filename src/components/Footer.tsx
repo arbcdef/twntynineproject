@@ -6,33 +6,32 @@ interface FooterProps {
 
 export default function Footer({ onPageChange }: FooterProps) {
   const socialLinks = [
-    { label: 'INSTAGRAM', href: '#' },
-    { label: 'VIMEO', href: '#' },
-    { label: 'LINKEDIN', href: '#' },
-    { label: 'PRIVACY', href: '#' },
+    { label: 'INSTAGRAM', href: 'https://instagram.com' },
+    { label: 'WHATSAPP', href: 'https://wa.me' },
+    { label: 'TIKTOK', href: 'https://tiktok.com' },
   ];
 
   return (
-    <footer className="w-full bg-brand-surface border-t border-brand-primary">
-      <div className="flex flex-col md:flex-row justify-between items-center px-6 md:px-margin-desktop py-section w-full max-w-[1440px] mx-auto">
-        <div className="flex flex-col gap-4 mb-8 md:mb-0">
+    <footer className="w-full bg-brand-surface border-t border-brand-outline/20">
+      <div className="flex flex-col md:flex-row justify-between items-center px-6 md:px-margin-desktop py-12 w-full max-w-[1440px] mx-auto">
+        <div className="flex flex-col gap-2 mb-8 md:mb-0">
           <button 
             onClick={() => onPageChange('home')}
-            className="font-display text-2xl font-bold text-brand-primary text-left"
+            className="font-display text-xl font-bold text-brand-primary text-left tracking-tight"
           >
-            twntynine
+            twntynine project
           </button>
-          <span className="font-sans text-xs font-semibold uppercase tracking-widest text-brand-on-surface-variant">
-            © 2024 TWNTYNINE MULTIMEDIA. ALL RIGHTS RESERVED.
+          <span className="font-sans text-[10px] font-medium uppercase tracking-[0.2em] text-brand-on-surface-variant/70">
+            © 2026 TWNTYNINE PROJECT. ALL RIGHTS RESERVED.
           </span>
         </div>
         
-        <div className="flex flex-wrap gap-8 md:gap-10">
+        <div className="flex flex-wrap gap-6 md:gap-8">
           {socialLinks.map((link) => (
             <a
               key={link.label}
               href={link.href}
-              className="font-sans text-xs font-semibold uppercase tracking-widest text-brand-on-surface-variant hover:text-brand-primary transition-colors duration-200"
+              className="font-sans text-[10px] font-semibold uppercase tracking-[0.15em] text-brand-on-surface-variant hover:text-brand-primary transition-colors duration-200"
             >
               {link.label}
             </a>

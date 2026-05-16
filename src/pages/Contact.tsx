@@ -10,7 +10,7 @@ export default function Contact({ key }: { key?: string }) {
       className="pt-[140px] px-6 md:px-margin-desktop max-w-[1440px] mx-auto min-h-screen pb-section"
     >
       <header className="mb-section">
-        <h1 className="font-display text-4xl md:text-6xl font-bold uppercase mb-8">CONTACT</h1>
+        <h1 className="font-display text-4xl md:text-6xl font-bold uppercase mb-8 tracking-tighter">INQUIRY</h1>
         <div className="h-px w-24 bg-brand-primary" />
       </header>
 
@@ -31,9 +31,9 @@ export default function Contact({ key }: { key?: string }) {
 
           <div className="pt-8 border-t border-brand-outline/30">
             <span className="font-sans text-xs font-bold uppercase text-brand-secondary block mb-4">SOCIAL</span>
-            <div className="flex flex-col gap-2">
-              {['INSTAGRAM', 'VIMEO', 'LINKEDIN'].map(social => (
-                <a key={social} href="#" className="font-sans text-xs font-bold uppercase tracking-widest hover:text-brand-primary transition-colors">{social}</a>
+            <div className="flex flex-col gap-3">
+              {['INSTAGRAM', 'WHATSAPP', 'TIKTOK'].map(social => (
+                <a key={social} href="#" className="font-sans text-[10px] font-bold uppercase tracking-[0.2em] hover:text-brand-primary transition-colors">{social}</a>
               ))}
             </div>
           </div>

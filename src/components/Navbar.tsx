@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence, Variants, useScroll, useMotionValueEvent } from "framer-motion";
 import type { Page } from "../types";
 
 interface NavbarProps {
@@ -9,12 +9,20 @@ interface NavbarProps {
 
 export default function Navbar({ currentPage, onPageChange }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  const { scrollY } = useScroll();
+
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    setIsScrolled(latest > 50);
+  });
+
+  const isTransparent = currentPage === 'home' && !isScrolled;
 
   const links: { label: Page; display: string }[] = [
     { label: "portfolio", display: "PORTFOLIO" },
     { label: "services", display: "SERVICES" },
     { label: "about", display: "ABOUT" },
-    { label: "contact", display: "CONTACT" },
   ];
 
   const handleNavClick = (page: Page) => {
@@ -22,12 +30,12 @@ export default function Navbar({ currentPage, onPageChange }: NavbarProps) {
     setIsOpen(false);
   };
 
-  const containerVariants = {
+  const containerVariants: Variants = {
     open: { transition: { staggerChildren: 0.1, delayChildren: 0.2 } },
     closed: { transition: { staggerChildren: 0.05, staggerDirection: -1 } },
   };
 
-  const itemVariants = {
+  const itemVariants: Variants = {
     open: {
       y: 0,
       opacity: 1,
@@ -41,14 +49,35 @@ export default function Navbar({ currentPage, onPageChange }: NavbarProps) {
   };
 
   return (
-    <nav className="fixed top-0 w-full z-50 bg-brand-surface/80 backdrop-blur-md border-b border-brand-outline/30">
-      <div className="flex justify-between items-center px-6 md:px-margin-desktop py-6 w-full max-w-[1440px] mx-auto relative z-[70]">
+    <motion.nav 
+      initial={false}
+      animate={{ y: 0 }}
+      className="fixed top-0 w-full z-50"
+    >
+      {/* Animated Background Layer */}
+      <motion.div
+        initial={false}
+        animate={{ opacity: isTransparent ? 0 : 1 }}
+        transition={{ duration: 0.5, ease: "easeInOut" }}
+        className="absolute inset-0 bg-brand-surface/90 backdrop-blur-xl border-b border-brand-outline/30 shadow-sm pointer-events-none"
+      />
+
+      <motion.div 
+        animate={{ 
+          paddingTop: isScrolled ? "1rem" : "2rem",
+          paddingBottom: isScrolled ? "1rem" : "2rem"
+        }}
+        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+        className="flex justify-between items-center px-6 md:px-margin-desktop w-full max-w-[1440px] mx-auto relative z-[70]"
+      >
         {/* LOGO */}
         <button
           onClick={() => handleNavClick("home")}
-          className="font-display text-2xl font-bold tracking-tighter text-brand-primary"
+          className={`font-display text-2xl font-bold tracking-tighter transition-colors duration-300 ${
+            isTransparent && !isOpen ? "text-white" : "text-brand-primary"
+          }`}
         >
-          twntynine
+          twntynine project
         </button>
 
         {/* DESKTOP MENU */}
@@ -59,13 +88,15 @@ export default function Navbar({ currentPage, onPageChange }: NavbarProps) {
               onClick={() => onPageChange(link.label)}
               className={`font-sans text-xs font-semibold uppercase tracking-widest transition-all duration-300 relative group ${
                 currentPage === link.label
-                  ? "text-brand-primary"
-                  : "text-brand-on-surface-variant hover:text-brand-primary"
+                  ? (isTransparent ? "text-white" : "text-brand-primary")
+                  : (isTransparent ? "text-white/80 hover:text-white" : "text-brand-on-surface-variant hover:text-brand-primary")
               }`}
             >
               {link.display}
               <span
-                className={`absolute -bottom-1 left-0 h-[1px] bg-brand-primary transition-all duration-300 ${
+                className={`absolute -bottom-1 left-0 h-[1px] transition-all duration-300 ${
+                  isTransparent ? "bg-white" : "bg-brand-primary"
+                } ${
                   currentPage === link.label
                     ? "w-full"
                     : "w-0 group-hover:w-full"
@@ -75,7 +106,11 @@ export default function Navbar({ currentPage, onPageChange }: NavbarProps) {
           ))}
           <button
             onClick={() => onPageChange("contact")}
-            className="bg-brand-primary text-white font-sans text-xs font-semibold uppercase tracking-widest px-6 py-3 transition-all duration-200 active:scale-95 hover:bg-black"
+            className={`font-sans text-xs font-semibold uppercase tracking-widest px-6 py-3 transition-all duration-300 active:scale-95 ${
+              isTransparent
+                ? "border border-white/50 text-white hover:bg-white hover:text-black hover:border-white"
+                : "bg-brand-primary text-white hover:bg-black"
+            }`}
           >
             INQUIRE
           </button>
@@ -90,19 +125,25 @@ export default function Navbar({ currentPage, onPageChange }: NavbarProps) {
           <div className="w-6 h-5 relative flex flex-col justify-between items-center">
             <motion.span
               animate={isOpen ? { rotate: 45, y: 9 } : { rotate: 0, y: 0 }}
-              className="w-full h-0.5 bg-brand-primary block origin-center"
+              className={`w-full h-0.5 block origin-center transition-colors duration-300 ${
+                isTransparent && !isOpen ? "bg-white" : "bg-brand-primary"
+              }`}
             />
             <motion.span
               animate={isOpen ? { opacity: 0, x: -10 } : { opacity: 1, x: 0 }}
-              className="w-full h-0.5 bg-brand-primary block"
+              className={`w-full h-0.5 block transition-colors duration-300 ${
+                isTransparent && !isOpen ? "bg-white" : "bg-brand-primary"
+              }`}
             />
             <motion.span
               animate={isOpen ? { rotate: -45, y: -9 } : { rotate: 0, y: 0 }}
-              className="w-full h-0.5 bg-brand-primary block origin-center"
+              className={`w-full h-0.5 block origin-center transition-colors duration-300 ${
+                isTransparent && !isOpen ? "bg-white" : "bg-brand-primary"
+              }`}
             />
           </div>
         </button>
-      </div>
+      </motion.div>
 
       {/* MOBILE MENU OVERLAY */}
       <AnimatePresence>
@@ -145,6 +186,6 @@ export default function Navbar({ currentPage, onPageChange }: NavbarProps) {
           </motion.div>
         )}
       </AnimatePresence>
-    </nav>
+    </motion.nav>
   );
 }
