@@ -57,63 +57,68 @@ export default function Navbar({ currentPage, onPageChange }: NavbarProps) {
       {/* Animated Background Layer */}
       <motion.div
         initial={false}
-        animate={{ opacity: isTransparent ? 0 : 1 }}
-        transition={{ duration: 0.5, ease: "easeInOut" }}
-        className="absolute inset-0 bg-brand-surface/90 backdrop-blur-xl border-b border-brand-outline/30 shadow-sm pointer-events-none"
+        animate={{ 
+          opacity: isTransparent ? 0 : 1,
+          y: isTransparent ? -10 : 0 
+        }}
+        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        className="absolute inset-0 bg-brand-surface/80 backdrop-blur-md border-b border-brand-outline/10 shadow-lg shadow-black/5 pointer-events-none"
       />
 
       <motion.div 
         animate={{ 
-          paddingTop: isScrolled ? "1rem" : "2rem",
-          paddingBottom: isScrolled ? "1rem" : "2rem"
+          paddingTop: isScrolled ? "0.75rem" : "1.5rem",
+          paddingBottom: isScrolled ? "0.75rem" : "1.5rem"
         }}
-        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         className="flex justify-between items-center px-6 md:px-margin-desktop w-full max-w-[1440px] mx-auto relative z-[70]"
       >
         {/* LOGO */}
-        <button
+        <motion.button
           onClick={() => handleNavClick("home")}
-          className={`font-display text-2xl font-bold tracking-tighter transition-colors duration-300 ${
-            isTransparent && !isOpen ? "text-white" : "text-brand-primary"
-          }`}
+          animate={{ color: isTransparent && !isOpen ? "#ffffff" : "#000000" }}
+          transition={{ duration: 0.6 }}
+          className="font-display text-2xl font-bold tracking-tighter"
         >
           twntynine project
-        </button>
+        </motion.button>
 
         {/* DESKTOP MENU */}
         <div className="hidden md:flex items-center gap-10">
           {links.map((link) => (
-            <button
+            <motion.button
               key={link.label}
               onClick={() => onPageChange(link.label)}
-              className={`font-sans text-xs font-semibold uppercase tracking-widest transition-all duration-300 relative group ${
-                currentPage === link.label
-                  ? (isTransparent ? "text-white" : "text-brand-primary")
-                  : (isTransparent ? "text-white/80 hover:text-white" : "text-brand-on-surface-variant hover:text-brand-primary")
-              }`}
+              animate={{ 
+                color: currentPage === link.label
+                  ? (isTransparent ? "#ffffff" : "#000000")
+                  : (isTransparent ? "rgba(255, 255, 255, 0.7)" : "rgba(0, 0, 0, 0.5)")
+              }}
+              transition={{ duration: 0.6 }}
+              className="font-sans text-xs font-semibold uppercase tracking-widest relative group"
             >
               {link.display}
-              <span
-                className={`absolute -bottom-1 left-0 h-[1px] transition-all duration-300 ${
-                  isTransparent ? "bg-white" : "bg-brand-primary"
-                } ${
-                  currentPage === link.label
-                    ? "w-full"
-                    : "w-0 group-hover:w-full"
-                }`}
+              <motion.span
+                animate={{ 
+                  backgroundColor: isTransparent ? "#ffffff" : "#000000",
+                  width: currentPage === link.label ? "100%" : "0%"
+                }}
+                className="absolute -bottom-1 left-0 h-[1px] transition-all duration-300 group-hover:w-full"
               />
-            </button>
+            </motion.button>
           ))}
-          <button
+          <motion.button
             onClick={() => onPageChange("contact")}
-            className={`font-sans text-xs font-semibold uppercase tracking-widest px-6 py-3 transition-all duration-300 active:scale-95 ${
-              isTransparent
-                ? "border border-white/50 text-white hover:bg-white hover:text-black hover:border-white"
-                : "bg-brand-primary text-white hover:bg-black"
-            }`}
+            animate={{ 
+              backgroundColor: isTransparent ? "transparent" : "#000000",
+              color: isTransparent ? "#ffffff" : "#ffffff",
+              borderColor: isTransparent ? "rgba(255, 255, 255, 0.5)" : "#000000"
+            }}
+            transition={{ duration: 0.6 }}
+            className="font-sans text-xs font-semibold uppercase tracking-widest px-6 py-3 border active:scale-95 hover:opacity-80"
           >
             INQUIRE
-          </button>
+          </motion.button>
         </div>
 
         {/* FIXED HAMBURGER BUTTON */}
